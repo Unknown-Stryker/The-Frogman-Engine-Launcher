@@ -164,6 +164,10 @@ public sealed partial class ProjectGeneratorPage : Page
         }
         contents += _existingProjectPath.Text + ';';
         File.WriteAllText(projectListPath, contents);
+        Frame.Navigate(typeof(MainPage));
+#if !DEBUG
+        Window.Current?.Close();
+#endif
     }
 
 
